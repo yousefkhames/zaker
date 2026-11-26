@@ -1,0 +1,1 @@
+{"name":"zaker","version":"1.0.0","description":"Offline spaced-repetition flashcards in Arabic and English","license":"MIT","scripts":{"test":"node --test test/core.test.js","serve":"python3 -m http.server 8123","e2e":"node test/e2e.js http://localhost:8123/"},"devDependencies":{"puppeteer-core":"^25.19.0"}}
