@@ -27,7 +27,7 @@
       m: 'د', d: 'ي', mo: 'ش', y: 'س', saved: 'تم الحفظ', deleted: 'تم الحذف', restored: 'تم الاسترجاع', badFile: 'ملف غير صالح',
       needBoth: 'اكتب الوجه والظهر', dupCard: 'هذه البطاقة موجودة', offline: 'يعمل بدون إنترنت', sampleName: 'إنجليزي أساسي',
       exportDone: 'تم تنزيل الملف', noDeckName: 'اكتب اسماً', export2: 'تصدير', studyDeck: 'ذاكر المجموعة', cardsCount: function (n) { return num(n) + ' بطاقة'; },
-      reveal: 'مسافة لإظهار الجواب', moreIn: 'بعد', keys: 'اختصارات: مسافة، ١-٤، Z للتراجع'
+      reveal: 'مسافة لإظهار الجواب', reverse: 'عكس الاتجاه (الجواب أولاً)', reverseOn: 'الاتجاه معكوس', moreIn: 'بعد', keys: 'اختصارات: مسافة، ١-٤، Z للتراجع'
     },
     en: {
       decks: 'Decks', stats: 'Stats', settings: 'Settings', today: 'Today', due: 'Due', fresh: 'New', learning: 'Learning',
@@ -50,7 +50,7 @@
       m: 'm', d: 'd', mo: 'mo', y: 'y', saved: 'Saved', deleted: 'Deleted', restored: 'Restored', badFile: 'Invalid file',
       needBoth: 'Fill in both front and back', dupCard: 'That card already exists', offline: 'Works offline', sampleName: 'Basic English',
       exportDone: 'File downloaded', noDeckName: 'Enter a name', export2: 'Export', studyDeck: 'Study deck', cardsCount: function (n) { return n + (n === 1 ? ' card' : ' cards'); },
-      reveal: 'Space to reveal', moreIn: 'in', keys: 'Keys: Space, 1-4, Z to undo'
+      reveal: 'Space to reveal', reverse: 'Reverse direction (answer first)', reverseOn: 'Reversed', moreIn: 'in', keys: 'Keys: Space, 1-4, Z to undo'
     }
   };
 
@@ -173,6 +173,7 @@
       '<div class="row wrap"><button class="btn primary" data-action="study" data-id="' + id + '"' + (c.due + c.learn + c.fresh ? '' : ' disabled') + '>' + t('studyDeck') + '</button>' +
       '<a class="btn" href="#/import/' + id + '">' + t('importText') + '</a><button class="btn ghost" data-action="export-deck" data-id="' + id + '">' + t('export') + '</button>' +
       '<button class="btn ghost" data-action="rename-deck" data-id="' + id + '">' + t('rename') + '</button><button class="btn danger ghost" data-action="del-deck" data-id="' + id + '">' + t('del') + '</button></div></div>';
+    h += '<label class="toggle"><input type="checkbox" data-toggle="reverse" data-id="' + id + '"' + (d.reverse ? ' checked' : '') + '> ' + t('reverse') + '</label>';
     h += '<form class="addcard" data-form="add-card" data-id="' + id + '"><div class="field"><label for="f1">' + t('front') + '</label><textarea id="f1" name="front" rows="2" dir="auto" required></textarea></div>' +
       '<div class="field"><label for="f2">' + t('back') + '</label><textarea id="f2" name="back" rows="2" dir="auto" required></textarea></div>' +
       '<button class="btn primary" type="submit">' + ICON.plus + ' ' + t('addCard') + '</button></form>';
@@ -265,13 +266,14 @@
     }
     var c = cardById(session.queue[0]);
     if (!c) { session.queue.shift(); return viewStudy(id); }
-    var total = session.done + session.queue.length, pct = session.done / total * 100, now = Date.now();
+    var dk = S.decks.filter(function (x) { return x.id === c.deck; })[0], rev = !!(dk && dk.reverse), qf = rev ? c.back : c.front, qb = rev ? c.front : c.back;
+    var total = session.done + session.queue.length, prog = session.done / total * 100, now = Date.now();
     var kind = c.state === 'new' ? ['b-new', t('newCardLbl')] : c.state === 'learn' ? ['b-learn', t('learnLbl')] : ['b-rev', t('reviewLbl')];
-    var h = '<div class="study"><div class="study-top"><button class="icon-btn" data-action="exit" aria-label="' + t('exit') + '">✕</button><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + session.done + '"><i style="width:' + pct + '%"></i></div>' +
+    var h = '<div class="study"><div class="study-top"><button class="icon-btn" data-action="exit" aria-label="' + t('exit') + '">✕</button><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + session.done + '"><i style="width:' + prog + '%"></i></div>' +
       '<span class="count">' + num(session.queue.length) + '</span></div>' +
       '<div class="flash ' + (session.shown ? 'flipped' : '') + '" data-action="' + (session.shown ? '' : 'reveal') + '" tabindex="0" role="button" aria-label="' + t('showAnswer') + '"><span class="badge ' + kind[0] + '">' + kind[1] + '</span>' +
-      '<div class="face front"><p dir="auto" class="big-text">' + esc(c.front).replace(/\n/g, '<br>') + '</p></div>' +
-      (session.shown ? '<hr class="rule"><div class="face back"><p dir="auto" class="big-text ans">' + esc(c.back).replace(/\n/g, '<br>') + '</p></div>' : '<p class="hint">' + t('reveal') + '</p>') + '</div>';
+      '<div class="face front"><p dir="auto" class="big-text">' + esc(qf).replace(/\n/g, '<br>') + '</p></div>' +
+      (session.shown ? '<hr class="rule"><div class="face back"><p dir="auto" class="big-text ans">' + esc(qb).replace(/\n/g, '<br>') + '</p></div>' : '<p class="hint">' + t('reveal') + '</p>') + '</div>';
     if (!session.shown) h += '<button class="btn primary lg wide" data-action="reveal">' + t('showAnswer') + '</button>';
     else {
       h += '<div class="rate">' + [['again', 0], ['hard', 1], ['good', 2], ['easy', 3]].map(function (r) {
@@ -380,6 +382,7 @@
     else if (e.target.id === 'setNew') { var v = parseInt(e.target.value, 10); if (isNaN(v) || v < 0) v = 0; S.newPerDay = Math.min(500, v); save(); }
   });
   document.addEventListener('change', function (e) {
+    if (e.target.dataset && e.target.dataset.toggle === 'reverse') { var dd = S.decks.filter(function (x) { return x.id === e.target.dataset.id; })[0]; dd.reverse = e.target.checked; save(); toast(t('saved')); return; }
     var f = e.target.files && e.target.files[0];
     if (e.target.id === 'impDeck' || e.target.id === 'impDelim') updatePreview();
     if (e.target.id === 'impFile' && f) { var r = new FileReader(); r.onload = function () { $('#impText').value = String(r.result); updatePreview(); }; r.readAsText(f, 'utf-8'); }

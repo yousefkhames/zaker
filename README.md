@@ -24,6 +24,7 @@ Most flashcard apps need an account, an internet connection, or both, and treat 
 - **Spaced repetition.** Four ratings (again, hard, good, easy), learning steps of 1 and 10 minutes, then growing day intervals with a per-card ease factor (an SM-2 style scheduler). Each button shows the next interval.
 - **Import from text.** One card per line. Separators are detected automatically: Tab, `;`, `|`, `::`, ` - `, comma, Arabic comma. CSV quoting works. `#` lines are comments. Live preview, duplicate detection (diacritics ignored), and `.txt`/`.csv` file import.
 - **Export** a deck back to the same text format, **back up** everything as JSON and **restore** it.
+- **Reverse direction** per deck (see the answer first), handy for vocabulary.
 - **Daily new-card limit**, undo for the last 50 answers, keyboard shortcuts (Space, 1 to 4, Z, Esc).
 - **Stats.** Streak, retention, 14-day activity, card maturity, 7-day forecast.
 - **Arabic and English**, full RTL/LTR switching, Arabic-Indic digits in Arabic mode, light and dark themes, mobile first.
@@ -43,7 +44,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no network calls, n
 ```bash
 python3 -m http.server 8123          # or any static server
 npm test                             # 14 unit tests (scheduler, parser, stats)
-npm i && npm run e2e                 # real-browser click-through (needs Chrome at /usr/bin/google-chrome)
+npm i && npm run e2e                 # real-browser click-through, 36 checks (needs Chrome at /usr/bin/google-chrome)
 ```
 
 ## Honest limits
@@ -51,7 +52,7 @@ npm i && npm run e2e                 # real-browser click-through (needs Chrome 
 - GitHub Pages is a demo host. For real use, copy the files to any static host or open `index.html` locally.
 - Data lives in one browser on one device. There is no sync. Clearing site data erases it, so use Backup regularly.
 - The scheduler is SM-2 style, not Anki's exact algorithm or FSRS. Intervals will differ from Anki's.
-- Plain text cards only: no images, audio or rich formatting yet. Cards are two-sided; reverse cards are not generated.
+- Plain text cards only: no images, audio or rich formatting yet. Cards are two-sided; reverse is a per-deck switch, not separate cards with their own schedule.
 - Day boundaries follow the device clock at local midnight.
 - The e2e test targets Chrome on Linux and uses `puppeteer-core`.
 
