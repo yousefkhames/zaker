@@ -260,7 +260,7 @@
     if (!session.queue.length) {
       var acc = session.done ? Math.round(session.ok / session.done * 100) : 0;
       return '<div class="done"><div class="done-art" aria-hidden="true">✓</div><h2>' + (session.done ? t('allDone') : t('nothingDue')) + '</h2><p class="muted">' + t('allDoneSub') + '</p>' +
-        (session.done ? '<div class="statgrid two"><div class="stat"><b>' + num(session.done) + '</b><span>' + t('reviewed') + '</span></div><div class="stat"><b>' + num(acc) + '%</b><span>' + t('accuracy') + '</span></div></div>' : '') +
+        (session.done ? '<div class="statgrid two"><div class="stat"><b>' + num(session.done) + '</b><span>' + t('reviewed') + '</span></div><div class="stat"><b>' + pct(acc) + '</b><span>' + t('accuracy') + '</span></div></div>' : '') +
         '<div class="row center"><a class="btn primary" href="#/">' + t('back2') + '</a>' + (session.undo.length ? '<button class="btn" data-action="undo">' + t('undo') + '</button>' : '') + '</div></div>';
     }
     var c = cardById(session.queue[0]);
