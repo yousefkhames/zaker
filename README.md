@@ -15,6 +15,15 @@
 <img src="docs/shots/home-en-dark.png" width="19%" alt="English, dark theme">
 </p>
 
+## Screenshots
+
+Captured from the live site (https://yousefkhames.github.io/zaker/).
+
+<p>
+  <img src="docs/screenshots/live-desktop.png" alt="zaker desktop view" width="640">
+  <img src="docs/screenshots/live-mobile.png" alt="zaker mobile view" width="200">
+</p>
+
 ## Why
 
 Most flashcard apps need an account, an internet connection, or both, and treat Arabic as an afterthought. Zaker is one static page. Paste a list, study it daily, and it schedules every card for you. Nothing leaves your device.
