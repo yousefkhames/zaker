@@ -1,5 +1,5 @@
-const V = 'zaker-v1';
-const FILES = ['./', 'index.html', 'style.css', 'core.js', 'app.js', 'icon.svg', 'manifest.webmanifest'];
+const V = 'zaker-v2';
+const FILES = ['assets/yk-logo.svg', './', 'index.html', 'style.css', 'core.js', 'app.js', 'icon.svg', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
